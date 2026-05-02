@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}CRM de Clientes{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 class="header-title">Fidelización de Clientes (CRM)</h1>
+    <div class="header-actions">
+        <button class="btn btn-outline"><i class="ri-settings-3-line"></i> Reglas de Puntos</button>
+        <button class="btn"><i class="ri-user-add-line"></i> Registrar Cliente</button>
+    </div>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 2rem; padding: 0 2rem;">
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon warning"><i class="ri-group-line"></i></div>
+            <div class="stat-trend trend-up">+12% <i class="ri-arrow-up-s-line"></i></div>
+        </div>
+        <div class="stat-info">
+            <h3>Total Clientes</h3>
+            <div class="stat-value">1,248</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon success"><i class="ri-copper-coin-line"></i></div>
+        </div>
+        <div class="stat-info">
+            <h3>Puntos Emitidos</h3>
+            <div class="stat-value">45,800</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon info"><i class="ri-vip-crown-line"></i></div>
+        </div>
+        <div class="stat-info">
+            <h3>Clientes VIP</h3>
+            <div class="stat-value">84</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon danger"><i class="ri-cake-2-line"></i></div>
+        </div>
+        <div class="stat-info">
+            <h3>Cumpleaños Hoy</h3>
+            <div class="stat-value">3</div>
+        </div>
+    </div>
+</div>
+
+<div style="padding: 0 2rem;">
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+        <table class="data-table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f9fafb; border-bottom: 1px solid var(--border-color);">
+                    <th style="padding: 1rem 1.5rem; text-align: left;">Cliente</th>
+                    <th style="padding: 1rem 1.5rem; text-align: left;">RUT/DNI</th>
+                    <th style="padding: 1rem 1.5rem; text-align: left;">Email / Teléfono</th>
+                    <th style="padding: 1rem 1.5rem; text-align: left;">Puntos</th>
+                    <th style="padding: 1rem 1.5rem; text-align: left;">Última Visita</th>
+                    <th style="padding: 1rem 1.5rem; text-align: left;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 1rem 1.5rem;">
+                        <div style="font-weight: 600;">{{ cliente.nombre }} {{ cliente.apellido|default:"" }}</div>
+                    </td>
+                    <td style="padding: 1rem 1.5rem; color: var(--text-muted);">{{ cliente.rut_dni }}</td>
+                    <td style="padding: 1rem 1.5rem; font-size: 0.85rem;">
+                        <div>{{ cliente.email|default:"--" }}</div>
+                        <div style="color: var(--text-muted);">{{ cliente.telefono|default:"--" }}</div>
+                    </td>
+                    <td style="padding: 1rem 1.5rem;">
+                        <span class="status-badge" style="background: #eff6ff; color: var(--p-color); font-weight: 700;">{{ cliente.puntos_acumulados }} pts</span>
+                    </td>
+                    <td style="padding: 1rem 1.5rem; color: var(--text-muted);">Hace 2 días</td>
+                    <td style="padding: 1rem 1.5rem;">
+                        <button class="action-btn" style="padding: 0.4rem;"><i class="ri-eye-line"></i></button>
+                        <button class="action-btn" style="padding: 0.4rem;"><i class="ri-pencil-line"></i></button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+                        <i class="ri-user-search-line" style="font-size: 3rem; opacity: 0.2;"></i>
+                        <p>No hay clientes registrados.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

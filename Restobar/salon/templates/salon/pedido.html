@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pedido Activo{% endblock %}
+
+{% block content %}
+<header class="header">
+    <div class="header-title">Mesa #1 - Pedido Actual</div>
+    <div class="header-actions">
+        <a href="{% url 'salon_mesas' %}" class="btn btn-outline"><i class="ri-arrow-left-line"></i> Volver</a>
+        <a href="{% url 'salon_agregar_item' %}" class="btn"><i class="ri-add-line"></i> Añadir Items</a>
+    </div>
+</header>
+
+<div class="glass-card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1rem; color: var(--p-color);">Resumen de Orden</h3>
+    
+    <div style="background: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px;">
+        <div style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid var(--surface-border);">
+            <div style="flex: 2;"><strong>Producto</strong></div>
+            <div style="flex: 1; text-align: center;"><strong>Cant.</strong></div>
+            <div style="flex: 1; text-align: right;"><strong>Precio</strong></div>
+        </div>
+        
+        <!-- Fila de ejemplo 1 -->
+        <div style="display: flex; justify-content: space-between; padding: 15px 10px; border-bottom: 1px solid var(--surface-border); align-items: center;">
+            <div style="flex: 2;">
+                <div>Ceviche Aurora</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="ri-check-line" style="color: var(--success);"></i> Entregado</div>
+            </div>
+            <div style="flex: 1; text-align: center;">1</div>
+            <div style="flex: 1; text-align: right;">$14.500</div>
+        </div>
+
+        <!-- Fila de ejemplo 2 -->
+        <div style="display: flex; justify-content: space-between; padding: 15px 10px; align-items: center;">
+            <div style="flex: 2;">
+                <div>Pisco Sour Catedral</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="ri-time-line" style="color: var(--warning);"></i> En preparación barra</div>
+            </div>
+            <div style="flex: 1; text-align: center;">2</div>
+            <div style="flex: 1; text-align: right;">$18.000</div>
+        </div>
+    </div>
+    
+    <div style="display: flex; justify-content: flex-end; padding: 1rem 0; font-size: 1.5rem; font-weight: 700;">
+        Total: $32.500
+    </div>
+</div>
+
+<div style="display: flex; gap: 1rem;">
+    <button class="btn btn-outline" style="flex: 1; justify-content: center;"><i class="ri-printer-line"></i> Pre-cuenta</button>
+    <button class="btn" style="flex: 1; justify-content: center; background: linear-gradient(135deg, #10b981, #059669);"><i class="ri-wallet-3-line"></i> Ir a Pagar</button>
+</div>
+{% endblock %}

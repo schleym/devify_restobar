@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Agregar Items{% endblock %}
+
+{% block content %}
+<header class="header">
+    <div class="header-title">Añadir a Mesa #1</div>
+    <div class="header-actions">
+        <a href="{% url 'salon_pedido' %}" class="btn btn-outline"><i class="ri-arrow-left-line"></i> Ver Pedido</a>
+        <a href="#" class="btn"><i class="ri-send-plane-line"></i> Enviar a Cocina/Barra</a>
+    </div>
+</header>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <!-- Menú -->
+    <div class="glass-card">
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 0.5rem;">
+            <button class="btn" style="border-radius: 20px; white-space: nowrap;">Todo</button>
+            <button class="btn btn-outline" style="border-radius: 20px; white-space: nowrap;">Entradas</button>
+            <button class="btn btn-outline" style="border-radius: 20px; white-space: nowrap;">Platos de Fondo</button>
+            <button class="btn btn-outline" style="border-radius: 20px; white-space: nowrap;">Coctelería</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+            <!-- Simulación de ItemMenu -->
+            <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; border: 1px solid transparent; transition: 0.2s;" onmouseover="this.style.borderColor='var(--p-color)'" onmouseout="this.style.borderColor='transparent'">
+                <i class="ri-goblet-line" style="font-size: 2rem; color: var(--p-color);"></i>
+                <h4 style="margin: 0.5rem 0;">Pisco Sour</h4>
+                <div style="color: var(--success); font-weight: bold;">$6.500</div>
+            </div>
+            
+            <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; border: 1px solid transparent; transition: 0.2s;" onmouseover="this.style.borderColor='var(--p-color)'" onmouseout="this.style.borderColor='transparent'">
+                <i class="ri-restaurant-line" style="font-size: 2rem; color: var(--p-color);"></i>
+                <h4 style="margin: 0.5rem 0;">Ceviche Aurora</h4>
+                <div style="color: var(--success); font-weight: bold;">$14.500</div>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; border: 1px solid transparent; transition: 0.2s;" onmouseover="this.style.borderColor='var(--p-color)'" onmouseout="this.style.borderColor='transparent'">
+                <i class="ri-blaze-line" style="font-size: 2rem; color: var(--p-color);"></i>
+                <h4 style="margin: 0.5rem 0;">Lomo Saltado</h4>
+                <div style="color: var(--success); font-weight: bold;">$16.000</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comanda rápida -->
+    <div class="glass-card" style="height: fit-content; position: sticky; top: 2rem;">
+        <h3 style="margin-bottom: 1rem; border-bottom: 1px solid var(--surface-border); padding-bottom: 0.5rem;">Comanda Actual</h3>
+        
+        <div style="min-height: 200px; color: var(--text-muted); display: flex; align-items: center; justify-content: center;">
+            Selecciona productos
+            <!-- Ocultar cuando hay items -->
+        </div>
+
+    </div>
+</div>
+{% endblock %}

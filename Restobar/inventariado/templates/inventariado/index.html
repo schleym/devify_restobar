@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% block title %}Inventario y Alertas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+    
+    .search-bar {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        width: 300px;
+    }
+    
+    .search-bar input {
+        border: none;
+        outline: none;
+        width: 100%;
+        margin-left: 0.5rem;
+        font-family: inherit;
+        color: var(--text-main);
+    }
+    
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+    
+    .data-table th, .data-table td {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .data-table th {
+        background: #f9fafb;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .data-table tbody tr:hover {
+        background: #f9fafb;
+    }
+    
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .status-ok { background: #d1fae5; color: #065f46; }
+    .status-low { background: #fee2e2; color: #991b1b; }
+    
+    .progress-bar-bg {
+        width: 100px;
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-top: 0.5rem;
+    }
+    
+    .progress-bar-fill {
+        height: 100%;
+        background: var(--p-color);
+        border-radius: 3px;
+    }
+    
+    .progress-bar-fill.danger {
+        background: var(--danger);
+    }
+    
+    .alert-banner {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 class="header-title">Control de Inventario</h1>
+    <div class="header-actions">
+        <button class="btn btn-outline"><i class="ri-arrow-right-down-line"></i> Registrar Entrada</button>
+        <button class="btn btn-outline"><i class="ri-arrow-right-up-line"></i> Registrar Salida</button>
+    </div>
+</div>
+
+<div class="alert-banner">
+    <i class="ri-error-warning-fill" style="font-size: 1.5rem;"></i>
+    <div>
+        <strong>¡Atención!</strong> Hay 2 ingredientes por debajo del stock mínimo. <a href="#" style="color: #991b1b; text-decoration: underline;">Ver sugerencias de compra</a>
+    </div>
+</div>
+
+<div class="page-actions">
+    <div class="search-bar">
+        <i class="ri-search-line" style="color: var(--text-muted);"></i>
+        <input type="text" placeholder="Buscar ingredientes o insumos...">
+    </div>
+    <button class="btn"><i class="ri-add-line"></i> Nuevo Insumo</button>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Insumo</th>
+            <th>Categoría</th>
+            <th>Stock Actual</th>
+            <th>Nivel de Stock</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <div style="font-weight: 600; color: var(--text-main);">Limón de Pica</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Unidad de medida: Kg</div>
+            </td>
+            <td>Frutas y Verduras</td>
+            <td>
+                <div style="font-weight: 600;">2.5 Kg</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill danger" style="width: 15%;"></div></div>
+            </td>
+            <td style="color: var(--text-muted);">Mínimo: 5.0 Kg</td>
+            <td><span class="status-badge status-low">Crítico</span></td>
+        </tr>
+        <tr>
+            <td>
+                <div style="font-weight: 600; color: var(--text-main);">Carne de Vacuno (Lomo)</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Unidad de medida: Kg</div>
+            </td>
+            <td>Carnes</td>
+            <td>
+                <div style="font-weight: 600;">18.5 Kg</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 75%;"></div></div>
+            </td>
+            <td style="color: var(--text-muted);">Mínimo: 10.0 Kg</td>
+            <td><span class="status-badge status-ok">Óptimo</span></td>
+        </tr>
+        <tr>
+            <td>
+                <div style="font-weight: 600; color: var(--text-main);">Pisco Quebranta</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Unidad de medida: Litros</div>
+            </td>
+            <td>Licores</td>
+            <td>
+                <div style="font-weight: 600;">1.2 Litros</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill danger" style="width: 20%;"></div></div>
+            </td>
+            <td style="color: var(--text-muted);">Mínimo: 3.0 Litros</td>
+            <td><span class="status-badge status-low">Crítico</span></td>
+        </tr>
+        <tr>
+            <td>
+                <div style="font-weight: 600; color: var(--text-main);">Papas Prefritas</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Unidad de medida: Bolsas (2.5kg)</div>
+            </td>
+            <td>Congelados</td>
+            <td>
+                <div style="font-weight: 600;">12 Bolsas</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 85%;"></div></div>
+            </td>
+            <td style="color: var(--text-muted);">Mínimo: 5 Bolsas</td>
+            <td><span class="status-badge status-ok">Óptimo</span></td>
+        </tr>
+    </tbody>
+</table>
+{% endblock content %}

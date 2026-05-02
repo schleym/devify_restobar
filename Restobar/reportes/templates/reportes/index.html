@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard de Reportes{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    .dashboard-subtitle {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+    
+    .filters-bar {
+        display: flex;
+        gap: 1rem;
+    }
+    
+    .filter-select {
+        padding: 0.5rem 2rem 0.5rem 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        background-color: white;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.9rem;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.7rem center;
+        background-size: 1em;
+    }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .kpi-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .kpi-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+
+    .kpi-footer {
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .trend-up { color: var(--success); }
+    .trend-down { color: var(--danger); }
+    .trend-neutral { color: var(--text-muted); }
+
+    .charts-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    @media (max-width: 1200px) {
+        .charts-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .charts-grid .chart-main {
+            grid-column: span 2;
+        }
+    }
+
+    .chart-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .chart-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 1.5rem;
+    }
+
+    .dummy-chart {
+        width: 100%;
+        height: 250px;
+        border: 1px dashed var(--border-color);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        background: #f9fafb;
+    }
+    
+    .product-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .product-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+    
+    .product-bar-container {
+        flex: 1;
+        margin: 0 1rem;
+        height: 6px;
+        background: #f3f4f6;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+    
+    .product-bar {
+        height: 100%;
+        background: var(--p-color);
+        border-radius: 3px;
+    }
+    
+    .product-count {
+        font-weight: 600;
+        color: var(--p-color);
+        min-width: 40px;
+        text-align: right;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div class="dashboard-header-info">
+        <h1 class="header-title" style="color: var(--p-color); display: flex; align-items: center; gap: 0.5rem;"><i class="ri-bar-chart-box-line"></i> DASHBOARD</h1>
+        <span class="dashboard-subtitle">Resumen y métricas de tu negocio</span>
+    </div>
+    <div class="filters-bar">
+        <select class="filter-select">
+            <option>Hoy</option>
+            <option>Ayer</option>
+            <option>Esta semana</option>
+            <option>Este mes</option>
+        </select>
+        <select class="filter-select">
+            <option>Todas las Cajas</option>
+            <option>Caja Principal</option>
+            <option>Caja Salón</option>
+        </select>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <span>Ventas del día</span>
+            <i class="ri-money-dollar-circle-line"></i>
+        </div>
+        <div class="kpi-value">$1.178</div>
+        <div class="kpi-footer">
+            <span class="trend-neutral">- 0.0%</span>
+            <span class="text-muted">vs ayer</span>
+        </div>
+    </div>
+    
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <span>Ventas del mes</span>
+            <i class="ri-line-chart-line"></i>
+        </div>
+        <div class="kpi-value">$14.500</div>
+        <div class="kpi-footer">
+            <span class="trend-up"><i class="ri-arrow-up-line"></i> +12.5%</span>
+            <span class="text-muted">vs mes anterior</span>
+        </div>
+    </div>
+    
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <span>Transacciones hoy</span>
+            <i class="ri-file-list-3-line"></i>
+        </div>
+        <div class="kpi-value">42</div>
+        <div class="kpi-footer">
+            <span class="trend-up"><i class="ri-arrow-up-line"></i> +5.0%</span>
+            <span class="text-muted">vs ayer</span>
+        </div>
+    </div>
+    
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <span>Ticket promedio</span>
+            <i class="ri-shopping-bag-3-line"></i>
+        </div>
+        <div class="kpi-value">$28.0</div>
+        <div class="kpi-footer">
+            <span class="trend-down"><i class="ri-arrow-down-line"></i> -2.0%</span>
+            <span class="text-muted">vs ayer</span>
+        </div>
+    </div>
+</div>
+
+<div class="charts-grid">
+    <div class="chart-card chart-main">
+        <h3 class="chart-title">Ventas por hora (Hoy)</h3>
+        <div class="dummy-chart">
+            [Gráfico de Líneas - Chart.js]
+        </div>
+    </div>
+    
+    <div class="chart-card">
+        <h3 class="chart-title">Medios de Pago</h3>
+        <div class="dummy-chart" style="border-radius: 50%;">
+            [Gráfico de Dona]
+        </div>
+        <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+            <span style="color: var(--p-color);">●</span> Efectivo (65%)<br>
+            <span style="color: var(--s-color);">●</span> Tarjeta (35%)
+        </div>
+    </div>
+    
+    <div class="chart-card">
+        <h3 class="chart-title">Productos más vendidos</h3>
+        <ul class="product-list">
+            <li class="product-item">
+                <span style="width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pisco Sour</span>
+                <div class="product-bar-container"><div class="product-bar" style="width: 85%;"></div></div>
+                <span class="product-count">32 un</span>
+            </li>
+            <li class="product-item">
+                <span style="width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Lomo Saltado</span>
+                <div class="product-bar-container"><div class="product-bar" style="width: 65%;"></div></div>
+                <span class="product-count">24 un</span>
+            </li>
+            <li class="product-item">
+                <span style="width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Cerveza Artesanal</span>
+                <div class="product-bar-container"><div class="product-bar" style="width: 45%;"></div></div>
+                <span class="product-count">18 un</span>
+            </li>
+            <li class="product-item">
+                <span style="width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Coca Cola 750ml</span>
+                <div class="product-bar-container"><div class="product-bar" style="width: 25%;"></div></div>
+                <span class="product-count">10 un</span>
+            </li>
+            <li class="product-item">
+                <span style="width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ceviche</span>
+                <div class="product-bar-container"><div class="product-bar" style="width: 15%;"></div></div>
+                <span class="product-count">6 un</span>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock content %}

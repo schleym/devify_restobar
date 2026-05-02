@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devify Restobar | {% block title %}Sistema{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <a href="/" class="brand">
+            <i class="ri-restaurant-line"></i>
+            <span>Devify</span>
+        </a>
+        <ul class="nav-menu">
+            <!-- Menú global base -->
+            <!-- En la vida real, lo ideal es que cada vista marque qué item es activo -->
+            <li class="nav-item {% if 'salon' in request.path %}active{% endif %}">
+                <a href="/salon/"><i class="ri-layout-grid-fill"></i> <span>Salón</span></a>
+            </li>
+            <li class="nav-item {% if 'cocina' in request.path %}active{% endif %}">
+                <a href="/cocina/"><i class="ri-restaurant-fill"></i> <span>Cocina</span></a>
+            </li>
+            <li class="nav-item {% if 'barra' in request.path %}active{% endif %}">
+                <a href="/barra/"><i class="ri-goblet-fill"></i> <span>Barra</span></a>
+            </li>
+            <li class="nav-item {% if 'cajas' in request.path %}active{% endif %}">
+                <a href="/cajas/"><i class="ri-money-dollar-box-fill"></i> <span>Cajas</span></a>
+            </li>
+            <li class="nav-item {% if 'inventariado' in request.path %}active{% endif %}">
+                <a href="/inventariado/"><i class="ri-archive-fill"></i> <span>Inventario</span></a>
+            </li>
+            <li class="nav-item {% if 'compras' in request.path %}active{% endif %}">
+                <a href="/compras/"><i class="ri-shopping-cart-fill"></i> <span>Compras</span></a>
+            </li>
+            <li class="nav-item {% if 'carta' in request.path %}active{% endif %}">
+                <a href="/carta/"><i class="ri-book-open-fill"></i> <span>Carta</span></a>
+            </li>
+            <li class="nav-item {% if 'personal' in request.path %}active{% endif %}">
+                <a href="/personal/"><i class="ri-user-settings-fill"></i> <span>Personal</span></a>
+            </li>
+            <li class="nav-item {% if 'reportes' in request.path %}active{% endif %}">
+                <a href="/reportes/"><i class="ri-bar-chart-fill"></i> <span>Reportes</span></a>
+            </li>
+            <li class="nav-item {% if 'administracion' in request.path %}active{% endif %}">
+                <a href="/administracion/"><i class="ri-settings-3-fill"></i> <span>Administración</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
+
+</html>

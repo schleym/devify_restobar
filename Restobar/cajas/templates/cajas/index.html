@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Caja y Facturación{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 class="header-title">Caja y Facturación Electrónica</h1>
+    <div class="header-actions">
+        <button class="btn btn-outline"><i class="ri-lock-2-line"></i> Arqueo de Caja</button>
+        <button class="btn primary"><i class="ri-add-line"></i> Nueva Venta</button>
+    </div>
+</div>
+
+<div class="kpi-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; padding: 0 2rem;">
+    <div class="glass-card" style="padding: 1.5rem;">
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Efectivo en Caja</div>
+        <div style="font-size: 1.8rem; font-weight: 700; color: var(--success);">$124.500</div>
+    </div>
+    <div class="glass-card" style="padding: 1.5rem;">
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Ventas con Tarjeta</div>
+        <div style="font-size: 1.8rem; font-weight: 700; color: var(--p-color);">$345.000</div>
+    </div>
+    <div class="glass-card" style="padding: 1.5rem;">
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Folios Disponibles</div>
+        <div style="font-size: 1.8rem; font-weight: 700; color: var(--warning);">248</div>
+    </div>
+</div>
+
+<div style="padding: 0 2rem;">
+    <div class="glass-card" style="padding: 1.5rem;">
+        <h3 style="margin-bottom: 1.5rem;"><i class="ri-file-list-3-line"></i> Últimos Comprobantes Emitidos</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="text-align: left; border-bottom: 2px solid var(--border-color); color: var(--text-muted); font-size: 0.8rem;">
+                    <th style="padding: 0.8rem;">FOLIO</th>
+                    <th style="padding: 0.8rem;">TIPO</th>
+                    <th style="padding: 0.8rem;">MONTO</th>
+                    <th style="padding: 0.8rem;">ESTADO SII</th>
+                    <th style="padding: 0.8rem;">ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in comprobantes %}
+                <tr style="border-bottom: 1px solid var(--border-color); font-size: 0.9rem;">
+                    <td style="padding: 1rem 0.8rem; font-weight: 600;">#{{ doc.folio }}</td>
+                    <td style="padding: 1rem 0.8rem;">{{ doc.get_tipo_display }}</td>
+                    <td style="padding: 1rem 0.8rem;">${{ doc.pago.monto_total }}</td>
+                    <td style="padding: 1rem 0.8rem;">
+                        <span class="status-badge" style="background: #d1fae5; color: #065f46;">{{ doc.estado_sii }}</span>
+                    </td>
+                    <td style="padding: 1rem 0.8rem;">
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;"><i class="ri-download-cloud-2-line"></i> XML</button>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;"><i class="ri-printer-line"></i></button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-muted);">No hay documentos emitidos hoy.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

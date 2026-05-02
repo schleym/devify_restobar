@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% block title %}Gestión de Carta{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+    
+    .search-bar {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        width: 300px;
+    }
+    
+    .search-bar input {
+        border: none;
+        outline: none;
+        width: 100%;
+        margin-left: 0.5rem;
+        font-family: inherit;
+        color: var(--text-main);
+    }
+    
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .data-table th, .data-table td {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .data-table th {
+        background: #f9fafb;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .data-table tbody tr:hover {
+        background: #f9fafb;
+    }
+    
+    .item-image {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--border-color);
+        object-fit: cover;
+    }
+    
+    .item-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .status-active { background: #d1fae5; color: #065f46; }
+    .status-inactive { background: #f3f4f6; color: #4b5563; }
+    
+    .action-icons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .action-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .action-icon:hover {
+        background: #f3f4f6;
+        color: var(--p-color);
+    }
+    
+    .action-icon.delete:hover {
+        color: var(--danger);
+        background: #fee2e2;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 class="header-title">Gestión de Carta (CRUD)</h1>
+    <div class="header-actions">
+        <button class="btn btn-outline"><i class="ri-price-tag-3-line"></i> Promociones</button>
+        <button class="btn btn-outline"><i class="ri-list-check"></i> Categorías</button>
+    </div>
+</div>
+
+<div class="page-actions">
+    <div class="search-bar">
+        <i class="ri-search-line" style="color: var(--text-muted);"></i>
+        <input type="text" placeholder="Buscar platos o bebidas...">
+    </div>
+    <button class="btn"><i class="ri-add-line"></i> Nuevo Producto</button>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Costo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <div class="item-info">
+                    <div class="item-image" style="background: #fcd34d; display: flex; align-items: center; justify-content: center; color: #b45309;"><i class="ri-goblet-line"></i></div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-main);">Pisco Sour Tradicional</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Con pisco quebranta y limón de pica</div>
+                    </div>
+                </div>
+            </td>
+            <td>Coctelería</td>
+            <td style="font-weight: 600;">$4.500</td>
+            <td style="color: var(--text-muted);">$1.200</td>
+            <td><span class="status-badge status-active">Activo</span></td>
+            <td>
+                <div class="action-icons">
+                    <div class="action-icon"><i class="ri-pencil-line"></i></div>
+                    <div class="action-icon delete"><i class="ri-delete-bin-line"></i></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="item-info">
+                    <div class="item-image" style="background: #fca5a5; display: flex; align-items: center; justify-content: center; color: #991b1b;"><i class="ri-restaurant-line"></i></div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-main);">Lomo Saltado</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Plato de fondo clásico peruano</div>
+                    </div>
+                </div>
+            </td>
+            <td>Platos de Fondo</td>
+            <td style="font-weight: 600;">$9.900</td>
+            <td style="color: var(--text-muted);">$3.500</td>
+            <td><span class="status-badge status-active">Activo</span></td>
+            <td>
+                <div class="action-icons">
+                    <div class="action-icon"><i class="ri-pencil-line"></i></div>
+                    <div class="action-icon delete"><i class="ri-delete-bin-line"></i></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="item-info">
+                    <div class="item-image" style="background: #e5e7eb; display: flex; align-items: center; justify-content: center; color: #4b5563;"><i class="ri-cup-line"></i></div>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-main);">Cerveza Artesanal IPA</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Botella 330ml</div>
+                    </div>
+                </div>
+            </td>
+            <td>Cervezas</td>
+            <td style="font-weight: 600;">$3.500</td>
+            <td style="color: var(--text-muted);">$1.500</td>
+            <td><span class="status-badge status-inactive">Agotado</span></td>
+            <td>
+                <div class="action-icons">
+                    <div class="action-icon"><i class="ri-pencil-line"></i></div>
+                    <div class="action-icon delete"><i class="ri-delete-bin-line"></i></div>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+{% endblock content %}

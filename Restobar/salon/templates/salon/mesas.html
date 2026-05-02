@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Control de Mesas{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--p-color);
+}
+
+.stat-icon.warning { background: rgba(251, 191, 36, 0.1); color: var(--warning); }
+.stat-icon.success { background: rgba(52, 211, 153, 0.1); color: var(--success); }
+
+.stat-info h3 { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+.stat-info p { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+
+/* Mesas Grid */
+.mesas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.mesa-card {
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mesa-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.mesa-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.mesa-number { font-size: 2rem; font-weight: 700; line-height: 1; display: flex; align-items: center; gap: 0.5rem; }
+.mesa-number i { color: var(--p-color); font-size: 1.5rem; }
+
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-libre { background: rgba(52, 211, 153, 0.1); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.2); }
+.status-ocupada { background: rgba(248, 113, 113, 0.1); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.2); }
+.status-pendiente { background: rgba(251, 191, 36, 0.1); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.2); }
+
+.mesa-details {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); }
+.detail-row span:last-child { color: var(--text-main); font-weight: 500; }
+
+.mesa-actions { display: flex; gap: 0.5rem; margin-top: auto; }
+
+.action-btn {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.action-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+.action-btn.primary { background: rgba(56, 189, 248, 0.15); color: var(--p-color); }
+.action-btn.primary:hover { background: rgba(56, 189, 248, 0.25); color: var(--p-color); }
+</style>
+{% endblock %}
+
+{% block content %}
+<header class="header">
+    <div class="header-title">Control de Mesas</div>
+    <div class="header-actions">
+        <a href="{% url 'salon_reservas' %}" class="btn"><i class="ri-calendar-event-line"></i> Reservas</a>
+    </div>
+</header>
+
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="ri-table-alt-line"></i></div>
+        <div class="stat-info">
+            <h3>Total Mesas</h3>
+            <p>{{ mesas|length|default:"15" }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning"><i class="ri-user-smile-line"></i></div>
+        <div class="stat-info">
+            <h3>Ocupadas</h3>
+            <p>4</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon success"><i class="ri-check-double-line"></i></div>
+        <div class="stat-info">
+            <h3>Disponibles</h3>
+            <p>11</p>
+        </div>
+    </div>
+</div>
+
+<!-- Mesas Grid -->
+<div class="mesas-grid">
+    {% if mesas %}
+        {% for mesa in mesas %}
+        <div class="mesa-card">
+            <div class="mesa-header">
+                <div class="mesa-number">
+                    <i class="ri-table-bar-line"></i> #{{ mesa.numero }}
+                </div>
+                <span class="status-badge status-{{ mesa.estado|lower|default:'libre' }}">{{ mesa.estado|default:"Libre" }}</span>
+            </div>
+            
+            <div class="mesa-details">
+                {% if mesa.pedido_activo %}
+                    <div class="detail-row">
+                        <span><i class="ri-time-line"></i> Estado Pedido</span>
+                        <span>{{ mesa.pedido_activo.estado }}</span>
+                    </div>
+                {% else %}
+                    <div class="detail-row" style="justify-content: center; height: 100%; align-items: center; color: var(--text-muted);">
+                        <span>Mesa disponible</span>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="mesa-actions">
+                {% if mesa.estado == 'libre' %}
+                    <a href="{% url 'salon_crear_pedido' %}" class="action-btn primary"><i class="ri-add-circle-line"></i> Abrir Mesa</a>
+                {% else %}
+                    <a href="{% url 'salon_pedido' %}" class="action-btn"><i class="ri-add-line"></i> Pedido</a>
+                    <button class="action-btn primary"><i class="ri-wallet-3-line"></i> Cobrar</button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <!-- Fake Data para visualización -->
+        <div class="mesa-card">
+            <div class="mesa-header">
+                <div class="mesa-number"><i class="ri-table-bar-line"></i> #1</div>
+                <span class="status-badge status-ocupada">Ocupada</span>
+            </div>
+            <div class="mesa-details">
+                <div class="detail-row"><span><i class="ri-time-line"></i> Tiempo</span><span>45 min</span></div>
+                <div class="detail-row"><span><i class="ri-team-line"></i> Personas</span><span>2</span></div>
+            </div>
+            <div class="mesa-actions">
+                <a href="{% url 'salon_pedido' %}" class="action-btn"><i class="ri-gallery-view-2-line"></i> Ver</a>
+            </div>
+        </div>
+
+        <div class="mesa-card">
+            <div class="mesa-header">
+                <div class="mesa-number"><i class="ri-table-bar-line"></i> #2</div>
+                <span class="status-badge status-libre">Libre</span>
+            </div>
+            <div class="mesa-details">
+                <div class="detail-row" style="justify-content: center; height: 100%; align-items: center;">
+                    <span>Mesa lista para usar</span>
+                </div>
+            </div>
+            <div class="mesa-actions">
+                <a href="{% url 'salon_crear_pedido' %}" class="action-btn primary"><i class="ri-add-circle-line"></i> Abrir Mesa</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.mesa-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (!e.target.closest('.action-btn')) {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            }
+        });
+    });
+</script>
+{% endblock %}

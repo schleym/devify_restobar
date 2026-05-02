@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% block title %}Cocina Kanban{% endblock %}
+
+{% block extra_css %}
+<style>
+    .kanban-board {
+        display: flex;
+        gap: 1.5rem;
+        height: calc(100vh - 120px);
+        overflow-x: auto;
+        padding-bottom: 1rem;
+    }
+    .kanban-column {
+        flex: 1;
+        min-width: 300px;
+        background: #f3f4f6;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+    }
+    .kanban-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--border-color);
+    }
+    .kanban-title {
+        font-weight: 700;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .badge-count {
+        background: var(--text-muted);
+        color: white;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+    }
+    
+    /* Column specific colors */
+    .col-pendiente .kanban-title i { color: var(--danger); }
+    .col-preparando .kanban-title i { color: var(--warning); }
+    .col-listo .kanban-title i { color: var(--success); }
+    
+    .kanban-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+        flex: 1;
+    }
+    
+    .comanda-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        border-left: 4px solid var(--border-color);
+        cursor: grab;
+    }
+    
+    .col-pendiente .comanda-card { border-left-color: var(--danger); }
+    .col-preparando .comanda-card { border-left-color: var(--warning); }
+    .col-listo .comanda-card { border-left-color: var(--success); }
+    
+    .comanda-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    .mesa-badge {
+        background: #eff6ff;
+        color: var(--p-color);
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+    }
+    .comanda-items {
+        list-style: none;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-main);
+    }
+    .comanda-items li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.2rem 0;
+        border-bottom: 1px dashed var(--border-color);
+    }
+    .comanda-items li:last-child {
+        border-bottom: none;
+    }
+    .comanda-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+    .comanda-timer {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-weight: 500;
+    }
+    .timer-alert { color: var(--danger); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1 class="header-title">Tablero de Cocina</h1>
+    <div class="header-actions">
+        <button class="btn btn-outline"><i class="ri-history-line"></i> Historial</button>
+    </div>
+</div>
+
+<div class="kanban-board">
+    <!-- Pendiente -->
+    <div class="kanban-column col-pendiente">
+        <div class="kanban-header">
+            <div class="kanban-title"><i class="ri-fire-line"></i> Pendiente <span class="badge-count">2</span></div>
+        </div>
+        <div class="kanban-cards">
+            <!-- Card 1 -->
+            <div class="comanda-card">
+                <div class="comanda-header">
+                    <span>Orden #1042</span>
+                    <span class="mesa-badge">Mesa 4</span>
+                </div>
+                <ul class="comanda-items">
+                    <li><span>2x Hamburguesa Clásica</span> <span><i class="ri-restaurant-line"></i></span></li>
+                    <li><span>1x Papas Fritas (Grande)</span> <span><i class="ri-restaurant-line"></i></span></li>
+                    <li><span style="color:var(--danger)">* Sin cebolla</span></li>
+                </ul>
+                <div class="comanda-footer">
+                    <span>Mesero: Ana</span>
+                    <span class="comanda-timer timer-alert"><i class="ri-time-line"></i> 14 min</span>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="comanda-card">
+                <div class="comanda-header">
+                    <span>Orden #1045</span>
+                    <span class="mesa-badge">Mesa 2</span>
+                </div>
+                <ul class="comanda-items">
+                    <li><span>1x Lomo Saltado</span> <span><i class="ri-restaurant-line"></i></span></li>
+                    <li><span>1x Ensalada César</span> <span><i class="ri-leaf-line"></i></span></li>
+                </ul>
+                <div class="comanda-footer">
+                    <span>Mesero: Carlos</span>
+                    <span class="comanda-timer"><i class="ri-time-line"></i> 4 min</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preparando -->
+    <div class="kanban-column col-preparando">
+        <div class="kanban-header">
+            <div class="kanban-title"><i class="ri-restaurant-line"></i> Preparando <span class="badge-count">1</span></div>
+        </div>
+        <div class="kanban-cards">
+            <div class="comanda-card">
+                <div class="comanda-header">
+                    <span>Orden #1040</span>
+                    <span class="mesa-badge">Mesa 8</span>
+                </div>
+                <ul class="comanda-items">
+                    <li><span>3x Pizza Margarita</span> <span><i class="ri-restaurant-line"></i></span></li>
+                </ul>
+                <div class="comanda-footer">
+                    <span>Mesero: Ana</span>
+                    <span class="comanda-timer timer-alert"><i class="ri-time-line"></i> 22 min</span>
+                </div>
+                <button class="btn" style="width: 100%; margin-top: 1rem; justify-content: center;"><i class="ri-check-double-line"></i> Marcar Listo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listo -->
+    <div class="kanban-column col-listo">
+        <div class="kanban-header">
+            <div class="kanban-title"><i class="ri-check-line"></i> Listo <span class="badge-count">1</span></div>
+        </div>
+        <div class="kanban-cards">
+            <div class="comanda-card" style="opacity: 0.7;">
+                <div class="comanda-header">
+                    <span>Orden #1038</span>
+                    <span class="mesa-badge">Mesa 1</span>
+                </div>
+                <ul class="comanda-items">
+                    <li><span style="text-decoration: line-through;">2x Sushi Roll</span></li>
+                </ul>
+                <div class="comanda-footer">
+                    <span style="color: var(--success); font-weight: bold;">Esperando al mesero...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

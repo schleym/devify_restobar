@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Reservas{% endblock %}
+
+{% block content %}
+<header class="header">
+    <div class="header-title">Gestión de Reservas</div>
+    <div class="header-actions">
+        <a href="{% url 'salon_mesas' %}" class="btn btn-outline"><i class="ri-layout-grid-fill"></i> Ver Salón</a>
+        <button class="btn"><i class="ri-add-line"></i> Nueva Reserva</button>
+    </div>
+</header>
+
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h3 style="color: var(--p-color);">Reservas de Hoy</h3>
+        <input type="date" style="padding: 0.5rem 1rem; border-radius: 8px; background: rgba(0,0,0,0.2); border: 1px solid var(--surface-border); color: var(--text-main); outline: none;">
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--surface-border); color: var(--text-muted);">
+                <th style="padding: 1rem;">Hora</th>
+                <th style="padding: 1rem;">Nombre</th>
+                <th style="padding: 1rem;">Personas</th>
+                <th style="padding: 1rem;">Mesa Asignada</th>
+                <th style="padding: 1rem;">Estado</th>
+                <th style="padding: 1rem; text-align: right;">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <td style="padding: 1rem; font-weight: bold;">20:30</td>
+                <td style="padding: 1rem;">Familia Rodríguez</td>
+                <td style="padding: 1rem;">4 pax</td>
+                <td style="padding: 1rem;">Mesa 5</td>
+                <td style="padding: 1rem;"><span style="background: rgba(251,191,36,0.1); color: var(--warning); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Pendiente</span></td>
+                <td style="padding: 1rem; text-align: right;">
+                    <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Llegó</button>
+                </td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <td style="padding: 1rem; font-weight: bold;">21:00</td>
+                <td style="padding: 1rem;">Cumpleaños Caro</td>
+                <td style="padding: 1rem;">12 pax</td>
+                <td style="padding: 1rem;">Sector Terraza</td>
+                <td style="padding: 1rem;"><span style="background: rgba(52,211,153,0.1); color: var(--success); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Confirmada</span></td>
+                <td style="padding: 1rem; text-align: right;">
+                    <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Llegó</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

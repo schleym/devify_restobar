@@ -1,0 +1,566 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devify Restobar | Dashboard Salón</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: rgba(30, 41, 59, 0.7);
+            --surface-border: rgba(255, 255, 255, 0.1);
+            --p-color: #38bdf8;
+            --s-color: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --glass-blur: blur(16px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.1), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.15), transparent 25%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--surface-color);
+            backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--surface-border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--p-color), var(--s-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand i {
+            -webkit-text-fill-color: var(--p-color);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item a:hover,
+        .nav-item.active a {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--p-color);
+        }
+
+        .nav-item a i {
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--p-color), var(--s-color));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--surface-border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--p-color);
+        }
+
+        .stat-icon.warning {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-icon.success {
+            background: rgba(52, 211, 153, 0.1);
+            color: var(--success);
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-info p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Mesas Grid */
+        .mesas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mesa-card {
+            background: var(--surface-color);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--surface-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mesa-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mesa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .mesa-number {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mesa-number i {
+            color: var(--p-color);
+            font-size: 1.5rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-libre {
+            background: rgba(52, 211, 153, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+
+        .status-ocupada {
+            background: rgba(248, 113, 113, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+        }
+
+        .status-pendiente {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .mesa-details {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .detail-row span:last-child {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .mesa-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .action-btn.primary {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--p-color);
+        }
+
+        .action-btn.primary:hover {
+            background: rgba(56, 189, 248, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 1rem;
+            }
+
+            .brand span,
+            .nav-item span {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+                margin-bottom: 2rem;
+            }
+
+            .nav-item a {
+                justify-content: center;
+                padding: 1rem 0;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <a href="#" class="brand">
+            <i class="ri-restaurant-line"></i>
+            <span>Aurora</span>
+        </a>
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="#"><i class="ri-layout-grid-fill"></i> <span>Salón</span></a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><i class="ri-history-line"></i> <span>Historial</span></a>
+            </li>
+            <li class="nav-item">
+                <a href="#"><i class="ri-settings-4-line"></i> <span>Ajustes</span></a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <div class="header-title">Control de Mesas</div>
+            <div class="header-actions">
+                <button class="btn btn-outline"><i class="ri-refresh-line"></i> Actualizar</button>
+                <button class="btn"><i class="ri-add-line"></i> Nueva Reserva</button>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ri-table-alt-line"></i></div>
+                <div class="stat-info">
+                    <h3>Total Mesas</h3>
+                    <p>{{ mesas|length|default:"15" }}</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning"><i class="ri-user-smile-line"></i></div>
+                <div class="stat-info">
+                    <h3>Ocupadas</h3>
+                    <p>4</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon success"><i class="ri-check-double-line"></i></div>
+                <div class="stat-info">
+                    <h3>Disponibles</h3>
+                    <p>11</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mesas Grid -->
+        <div class="mesas-grid">
+            {% if mesas %}
+            {% for mesa in mesas %}
+            <div class="mesa-card">
+                <div class="mesa-header">
+                    <div class="mesa-number">
+                        <i class="ri-table-bar-line"></i> #{{ mesa.numero }}
+                    </div>
+                    <span class="status-badge status-{{ mesa.estado|lower|default:'libre' }}">{{
+                        mesa.estado|default:"Libre" }}</span>
+                </div>
+
+                <div class="mesa-details">
+                    {% if mesa.pedido_activo %}
+                    <div class="detail-row">
+                        <span><i class="ri-time-line"></i> Tiempo</span>
+                        <span>24 min</span>
+                    </div>
+                    <div class="detail-row">
+                        <span><i class="ri-team-line"></i> Personas</span>
+                        <span>4</span>
+                    </div>
+                    <div class="detail-row">
+                        <span><i class="ri-money-dollar-circle-line"></i> Total</span>
+                        <span>$45.000</span>
+                    </div>
+                    {% else %}
+                    <div class="detail-row"
+                        style="justify-content: center; height: 100%; align-items: center; color: var(--text-muted);">
+                        <span>Mesa disponible</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="mesa-actions">
+                    {% if mesa.estado == 'libre' %}
+                    <button class="action-btn primary"><i class="ri-add-circle-line"></i> Abrir Mesa</button>
+                    {% else %}
+                    <button class="action-btn"><i class="ri-add-line"></i> Pedido</button>
+                    <button class="action-btn primary"><i class="ri-wallet-3-line"></i> Cobrar</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <!-- Fake Data fallback for demonstration from UI standards -->
+            <div class="mesa-card">
+                <div class="mesa-header">
+                    <div class="mesa-number"><i class="ri-table-bar-line"></i> #1</div>
+                    <span class="status-badge status-ocupada">Ocupada</span>
+                </div>
+                <div class="mesa-details">
+                    <div class="detail-row"><span><i class="ri-time-line"></i> Tiempo</span><span class="timer">45 min</span></div>
+                    <div class="detail-row"><span><i class="ri-team-line"></i> Personas</span><span>2</span></div>
+                    <div class="detail-row"><span><i class="ri-money-dollar-circle-line"></i>
+                            Total</span><span>$32.500</span></div>
+                </div>
+                <div class="mesa-actions">
+                    <button class="action-btn"><i class="ri-gallery-view-2-line"></i> Ver</button>
+                    <button class="action-btn primary"><i class="ri-wallet-3-line"></i> Cobrar</button>
+                </div>
+            </div>
+
+            <div class="mesa-card">
+                <div class="mesa-header">
+                    <div class="mesa-number"><i class="ri-table-bar-line"></i> #2</div>
+                    <span class="status-badge status-libre">Libre</span>
+                </div>
+                <div class="mesa-details">
+                    <div class="detail-row" style="justify-content: center; height: 100%; align-items: center;">
+                        <span>Mesa lista para usar</span>
+                    </div>
+                </div>
+                <div class="mesa-actions">
+                    <button class="action-btn primary"><i class="ri-add-circle-line"></i> Abrir Mesa</button>
+                </div>
+            </div>
+
+            <div class="mesa-card">
+                <div class="mesa-header">
+                    <div class="mesa-number"><i class="ri-table-bar-line"></i> #3</div>
+                    <span class="status-badge status-pendiente">Pendiente</span>
+                </div>
+                <div class="mesa-details">
+                    <div class="detail-row"><span><i class="ri-time-line"></i> Tiempo</span><span class="timer">12 min</span></div>
+                    <div class="detail-row"><span><i class="ri-team-line"></i> Personas</span><span>4</span></div>
+                    <div class="detail-row"><span><i class="ri-money-dollar-circle-line"></i>
+                            Total</span><span>$18.000</span></div>
+                </div>
+                <div class="mesa-actions">
+                    <button class="action-btn"><i class="ri-gallery-view-2-line"></i> Ver</button>
+                    <button class="action-btn"><i class="ri-check-line"></i> Entregar</button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <script>
+        // Simple micro-interactions
+        document.querySelectorAll('.mesa-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                if (!e.target.closest('.action-btn')) {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+
+        // Cronómetro de mesas
+        function updateTimers() {
+            document.querySelectorAll('.timer').forEach(timerEl => {
+                let currentMinutes = parseInt(timerEl.innerText);
+                if (!isNaN(currentMinutes)) {
+                    // Solo para propósitos de prototipo: incrementar 1 min cada 60s
+                    // En la realidad, esto debería comparar con la hora_inicio real de la base de datos
+                    timerEl.innerText = (currentMinutes + 1) + ' min';
+                }
+            });
+        }
+        
+        // Ejecutar cada minuto (60000 ms)
+        setInterval(updateTimers, 60000);
+    </script>
+</body>
+
+</html>

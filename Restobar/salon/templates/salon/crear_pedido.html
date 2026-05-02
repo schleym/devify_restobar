@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Abrir Mesa{% endblock %}
+
+{% block content %}
+<header class="header">
+    <div class="header-title">Abrir Mesa</div>
+    <div class="header-actions">
+        <a href="{% url 'salon_mesas' %}" class="btn btn-outline"><i class="ri-arrow-left-line"></i> Cancelar</a>
+    </div>
+</header>
+
+<div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+    <form action="#" method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        {% csrf_token %}
+        
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Seleccionar Mesa</label>
+            <select class="form-control" style="width: 100%; padding: 1rem; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--surface-border); color: var(--text-main); font-size: 1rem; outline: none;">
+                <option value="1">Mesa 1</option>
+                <option value="2">Mesa 2 (Libre)</option>
+                <option value="5">Mesa 5 (Libre)</option>
+            </select>
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Cantidad de Personas</label>
+            <input type="number" min="1" value="2" style="width: 100%; padding: 1rem; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--surface-border); color: var(--text-main); font-size: 1rem; outline: none;">
+        </div>
+
+        <div>
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Mesero a cargo</label>
+            <select class="form-control" style="width: 100%; padding: 1rem; border-radius: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--surface-border); color: var(--text-main); font-size: 1rem; outline: none;">
+                <option value="juan">Juan Pérez</option>
+                <option value="ana">Ana Gómez</option>
+            </select>
+        </div>
+
+        <button type="button" onclick="window.location.href='{% url 'salon_agregar_item' %}'" class="btn" style="justify-content: center; margin-top: 1rem; font-size: 1.1rem;">
+            <i class="ri-play-circle-line"></i> Iniciar Pedido
+        </button>
+    </form>
+</div>
+{% endblock %}
